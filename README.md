@@ -32,9 +32,6 @@ drags in widgets that are already bound to the data, so nobody authors a widget 
 expression.
 
 - [`widget-library/typescript`](./widget-library/typescript)
-- [`widget-library/react`](./widget-library/react)
-- [`widget-library/vue3`](./widget-library/vue3)
-- [`widget-library/angular`](./widget-library/angular)
 
 ### In-App Reporting
 
@@ -46,26 +43,6 @@ company to drill through to a full Studio report on it, opened in a popup.
 - [`in-app-reporting/react`](./in-app-reporting/react)
 - [`in-app-reporting/vue3`](./in-app-reporting/vue3)
 - [`in-app-reporting/angular`](./in-app-reporting/angular)
-
-### Real-time Dashboard
-
-A monitoring dashboard on live data, which stays filterable while it updates. A simulated fleet of
-services stands in for a monitoring backend, and its readings are applied to Studio's data engine
-as transactions, so the charts and grids move without the dashboard being rebuilt.
-
-- [`service-health/typescript`](./service-health/typescript)
-- [`service-health/react`](./service-health/react)
-- [`service-health/vue3`](./service-health/vue3)
-- [`service-health/angular`](./service-health/angular)
-
-### IIB Workshop
-
-The starter for the AG Studio x Information is Beautiful workshop: an AG Studio dashboard over
-Information is Beautiful datasets, with custom widgets and theme presets. TypeScript only, and it also depends on
-`ag-charts-enterprise` and `qrcode-generator`. Its README explains how to run it and regenerate its
-data.
-
-- [`iib-workshop/typescript`](./iib-workshop/typescript)
 
 ## How these are laid out
 

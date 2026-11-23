@@ -9,7 +9,7 @@ import type {
     AgWidgetParams,
 } from 'ag-studio';
 
-type FormTabItem<TId> = AgWidgetFormItemControl<TId> | AgWidgetFormGroup<TId> | AgWidgetFormSection<TId>;
+type FormTabItem<TId extends string> = AgWidgetFormItemControl<TId> | AgWidgetFormGroup<TId> | AgWidgetFormSection<TId>;
 
 /**
  * The Bar Gauge custom widget, minus its component: a Grafana-style LED bar per category, lit in
@@ -56,7 +56,7 @@ export interface BarGaugeView {
  * A form tab's items less the Cross-Filtering section: the widget ignores cross filters, so the
  * section's setting would do nothing.
  */
-export function withoutCrossFilterSection<TId>(items: FormTabItem<TId>[]): FormTabItem<TId>[] {
+export function withoutCrossFilterSection<TId extends string>(items: FormTabItem<TId>[]): FormTabItem<TId>[] {
     return items.filter((item) => !(item.type === 'section' && item.key === 'crossFilter'));
 }
 
