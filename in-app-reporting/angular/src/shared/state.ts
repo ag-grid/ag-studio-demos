@@ -225,7 +225,6 @@ export const companyReportState: AgReportState<PeerGroupRegistry> = withoutCross
                             },
                             textAlign: 'left',
                             verticalAlign: 'top',
-                            padding: true,
                         },
                     },
                 },
