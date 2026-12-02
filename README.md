@@ -4,7 +4,7 @@ Runnable demo applications built with [AG Studio](https://www.ag-grid.com/studio
 standalone project: take the folder for the demo and framework you want, and run it.
 
 ```sh
-cd report-builder/typescript
+cd widget-library/typescript
 npm install
 npm run dev
 ```
@@ -14,27 +14,16 @@ Either way `npm run dev` is the command.
 
 ## Demos
 
-### Report Builder
+### Widget Library
 
-An analyst-facing app shell in which reports are composed from charts, grids and KPI tiles, with a
-reports sidebar, rename-in-place and an account switcher offering a read-only and an editing
-persona.
+A ready-made dashboard assembled from a curated catalogue of pre-built widgets. An administrator
+drags in widgets that are already bound to the data, so nobody authors a widget or edits an
+expression.
 
-- [`report-builder/typescript`](./report-builder/typescript)
-- [`report-builder/react`](./report-builder/react)
-- [`report-builder/vue3`](./report-builder/vue3)
-- [`report-builder/angular`](./report-builder/angular)
-
-### Real-time Dashboard
-
-A monitoring dashboard on live data, which stays filterable while it updates. A simulated fleet of
-services stands in for a monitoring backend, and its readings are applied to Studio's data engine
-as transactions, so the charts and grids move without the dashboard being rebuilt.
-
-- [`service-health/typescript`](./service-health/typescript)
-- [`service-health/react`](./service-health/react)
-- [`service-health/vue3`](./service-health/vue3)
-- [`service-health/angular`](./service-health/angular)
+- [`widget-library/typescript`](./widget-library/typescript)
+- [`widget-library/react`](./widget-library/react)
+- [`widget-library/vue3`](./widget-library/vue3)
+- [`widget-library/angular`](./widget-library/angular)
 
 ### IIB Workshop
 
@@ -68,7 +57,7 @@ Each project needs an AG Studio licence key to run without a watermark. See
 ## This is the dev branch
 
 These starters track AG Studio `latest`, which means the newest nightly on AG Grid's
-registry - `3.1.0-beta.20261201.200` at the time this was published, and whatever is newest when you
+registry - `3.1.0-beta.20261202.200` at the time this was published, and whatever is newest when you
 install. They use APIs the released version does not have, so they do **not** build against
 it. The default branch carries starters that do.
 
