@@ -1,0 +1,329 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+
+ignore:
+    SNYK-JS-TAR-23314559:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314617:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314540:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775807:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775847:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314556:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314592:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314544:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775844:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775819:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-VITE-23188818:
+        - vite@5.4.20:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314608:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314599:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314552:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775828:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314614:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775839:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314577:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314571:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314568:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314611:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314548:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314539:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775833:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314605:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775821:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314562:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-23775814:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314602:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314595:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-TAR-23314582:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-12-06T01:38:18.867Z
+    SNYK-JS-UNDICI-22392401:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-16T15:41:58.717Z
+    SNYK-JS-UNDICI-22370261:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-16T15:41:18.264Z
+    SNYK-JS-UNDICI-22291127:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-16T15:40:38.836Z
+    SNYK-JS-UNDICI-22291066:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-16T15:39:57.493Z
+    SNYK-JS-UNDICI-22290988:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-16T15:38:23.043Z
+    SNYK-JS-PICOMATCH-21248802:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tinyglobby@0.2.16 > picomatch@4.0.4':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181005:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181009:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181011:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181013:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181015:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181017:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21181019:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-UNDICI-21185768:
+        - 'vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > undici@8.11.2':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-VITE-21282024:
+        - 'vite@5.4.20':
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-10-23T10:11:14.000Z
+    SNYK-JS-VITE-17353904:
+        - vite@5.4.20:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: 2027-03-02T00:00:00.000Z
+              created: 2026-10-12T11:29:13.540Z
+    SNYK-JS-TAR-17909152:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: 2027-03-02T00:00:00.000Z
+              created: 2026-10-12T11:29:13.540Z
+    SNYK-JS-TAR-17909068:
+        - vite@5.4.20 > fsevents@2.3.3 > node-gyp@13.0.2 > tar@7.5.15:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: 2027-03-02T00:00:00.000Z
+              created: 2026-10-12T11:29:13.540Z
+    SNYK-JS-ROLLUP-15340920:
+        - vite@5.4.20 > rollup@4.52.4:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: 2027-03-02T00:00:00.000Z
+              created: 2026-10-12T11:29:13.539Z
+    SNYK-JS-ESBUILD-17750822:
+        - vite@5.4.20 > esbuild@0.21.5:
+              reason: >-
+                  Used in build & dev - not included in final production build
+              expires: 2027-03-02T00:00:00.000Z
+              created: 2026-10-12T11:29:13.539Z
+    SNYK-JS-BRACEEXPANSION-20244948:
+        - 'ag-studio@* > *':
+              reason: >-
+                  Local workspace package - its dependencies are scanned and triaged in its own project
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-24T11:04:25.317Z
+    SNYK-JS-BRACEEXPANSION-20244952:
+        - 'ag-studio@* > *':
+              reason: >-
+                  Local workspace package - its dependencies are scanned and triaged in its own project
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-24T11:04:25.317Z
+    SNYK-JS-PICOMATCH-15765511:
+        - 'ag-studio@* > *':
+              reason: >-
+                  Local workspace package - its dependencies are scanned and triaged in its own project
+              expires: '2027-03-02T00:00:00.000Z'
+              created: 2026-11-24T11:04:25.317Z
+patch: {}
