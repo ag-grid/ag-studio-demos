@@ -3,6 +3,7 @@ import { createStudio, enableStudioDevValidations, singleColumnLayout, studioThe
 import seedrandom from 'seedrandom';
 
 import { getMainDemoDataGenerated, mainDemoCalendar, mainDemoReports } from './data/mainDemoData';
+import { reportBuilderSemanticModel, withJoinKeysHidden } from './semanticModel';
 import { reportBuilderState } from './state';
 
 /**
@@ -166,7 +167,8 @@ export function reportBuilderProperties(options: ReportBuilderStudioOptions = {}
     const data = getMainDemoDataGenerated((seed) => seedrandom(seed), undefined, undefined, new Date());
 
     return {
-        data: { ...data, calendars: [mainDemoCalendar] },
+        data: withJoinKeysHidden({ ...data, calendars: [mainDemoCalendar] }),
+        getSemanticModel: () => reportBuilderSemanticModel,
         mode: 'edit',
         theme: acmeTheme,
         layout: { widgetBorderEnabled: true },
