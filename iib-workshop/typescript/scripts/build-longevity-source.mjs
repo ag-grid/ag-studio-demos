@@ -132,7 +132,10 @@ cleaned.forEach((row, i) => {
         sources: clean(row[C.sources]) || null,
     });
 
-    for (const raw of row.slice(C.links).map(clean).filter(Boolean)) {
+    for (const raw of row
+        .slice(C.links)
+        .map((value) => clean(value))
+        .filter(Boolean)) {
         const url = /^https?:\/\//.test(raw) ? raw : `http://${raw}`;
         links.push({ interventionId: id, url, website: new URL(url).hostname.replace(/^www\./, '') });
     }

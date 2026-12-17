@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AgDefaultRegistry, AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
+import type { AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
 import { AgStudio, createWidgets } from 'ag-studio-vue3';
 import { onBeforeUnmount } from 'vue';
 
@@ -21,7 +21,7 @@ import BarGauge from './BarGauge.vue';
  */
 let stopFollowingBreakpoint: (() => void) | undefined;
 
-const widgets = (config: AgWidgetsConfig<AgDefaultRegistry>) =>
+const widgets = (config: AgWidgetsConfig<PcwRegistry>) =>
     createWidgets<PcwRegistry>(widgetLibraryParams(config, BarGauge));
 
 const studioProperties: AgStudioProperties<PcwRegistry> = {

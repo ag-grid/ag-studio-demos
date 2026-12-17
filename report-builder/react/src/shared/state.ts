@@ -10,7 +10,7 @@ import { executivePage, fulfilmentPage, mainDemoState, salesPerformancePage } fr
  */
 
 const SINCE_2024: AgFilterState = {
-    field: { id: 'calendar::year' },
+    field: { hierarchyId: 'calendar', bucketId: 'year' },
     view: { expanded: false },
     model: { operator: 'greaterThanOrEqual', value: 2024 },
 };
@@ -20,7 +20,7 @@ function kpiWithTrend(valueId: string): AgValueWidget {
         type: 'value',
         dataMapping: {
             value: [{ id: valueId }],
-            sparklineX: [{ id: 'calendar::month' }],
+            sparklineX: [{ hierarchyId: 'calendar', bucketId: 'month' }],
         },
         format: {
             style: { label: { enabled: true }, sparkline: { lineWidth: 2 } },
@@ -54,11 +54,11 @@ export const executiveOverviewPage: AgPageState = {
         'net-sales-by-month': {
             type: 'combo-chart-grouped-column-line',
             dataMapping: {
-                categoryKey: [{ id: 'orders.order_datetime::month' }],
+                categoryKey: [{ id: 'orders.order_datetime', bucketId: 'month' }],
                 valueKey: [{ id: 'net_sales' }],
                 secondaryValueKey: [{ id: 'order_count' }],
             },
-            sort: [{ field: { id: 'orders.order_datetime::month' }, direction: 'asc' }],
+            sort: [{ field: { id: 'orders.order_datetime', bucketId: 'month' }, direction: 'asc' }],
             format: {
                 title: { enabled: true, text: 'Net Sales and Orders' },
                 subtitle: { enabled: true, text: 'By month, after discounts' },

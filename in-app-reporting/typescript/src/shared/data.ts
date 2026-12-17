@@ -704,7 +704,7 @@ const peerGroupCalendar: AgCalendar = {
     id: 'calendar',
     label: 'Calendar',
     range: {
-        from: { literal: '2018-01-01' },
+        from: { type: 'date', value: '2018-01-01' },
         to: { operator: 'currentDate', inputs: [] },
     },
     fragments: ['year', 'quarter', { unit: 'month', format: 'MMM yyyy' }, 'week', 'day'],
@@ -714,7 +714,7 @@ const relationships: AgRelationDefinition[] = [
     {
         id: 'price-calendar',
         source: 'price_history.date',
-        target: { calendarId: 'calendar' },
+        target: { hierarchyId: 'calendar' },
     },
     {
         id: 'metrics-company',

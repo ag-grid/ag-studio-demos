@@ -137,11 +137,11 @@ export const executivePage: AgPageState =
             'net-sales-by-month': {
                 type: 'line-chart',
                 dataMapping: {
-                    categoryKey: [{ id: 'orders.order_datetime::month' }],
+                    categoryKey: [{ id: 'orders.order_datetime', bucketId: 'month' }],
                     valueKey: [{ id: 'line_net', aggregation: 'sum' }],
                 },
                 format: { title: { enabled: true, text: 'Net Sales by Month' } },
-                sort: [{ field: { id: 'orders.order_datetime::month' }, direction: 'asc' }],
+                sort: [{ field: { id: 'orders.order_datetime', bucketId: 'month' }, direction: 'asc' }],
             },
 
             // Bar charts
@@ -189,7 +189,7 @@ export const executivePage: AgPageState =
                 type: 'pivot-grid',
                 dataMapping: {
                     rows: [{ id: 'products.category' }, { id: 'products.subcategory' }, { id: 'products.brand' }],
-                    columns: [{ id: 'orders.order_datetime::year' }],
+                    columns: [{ id: 'orders.order_datetime', bucketId: 'year' }],
                     values: [
                         { id: 'line_net', aggregation: 'sum' },
                         { id: 'line_margin', aggregation: 'sum' },
@@ -219,7 +219,8 @@ export const executivePage: AgPageState =
             page: [
                 {
                     field: {
-                        id: 'calendar::year',
+                        hierarchyId: 'calendar',
+                        bucketId: 'year',
                     },
                     view: {
                         expanded: false,
@@ -332,7 +333,8 @@ export const salesPerformancePage: AgPageState =
             page: [
                 {
                     field: {
-                        id: 'calendar::year',
+                        hierarchyId: 'calendar',
+                        bucketId: 'year',
                     },
                     view: {
                         expanded: false,
@@ -511,7 +513,8 @@ export const fulfilmentPage: AgPageState =
             page: [
                 {
                     field: {
-                        id: 'calendar::year',
+                        hierarchyId: 'calendar',
+                        bucketId: 'year',
                     },
                     view: {
                         expanded: false,
@@ -599,10 +602,10 @@ export const returnsPage: AgPageState =
             'cumulative-return-value-by-month': {
                 type: 'column-chart-grouped',
                 dataMapping: {
-                    // Group on the conformed calendar dimension (not the bound `return_costs.period::year`)
+                    // Group on the conformed calendar dimension (not `return_costs.period`'s own year bucket)
                     // so a year selection cross-filters every bound source through its own binding -
                     // e.g. the Return Reasons donut conforms via the orders binding (order year).
-                    categoryKey: [{ id: 'calendar::year' }],
+                    categoryKey: [{ hierarchyId: 'calendar', bucketId: 'year' }],
                     valueKey: [
                         { id: 'return_refunds', aggregation: 'sum' },
                         { id: 'return_shipping', aggregation: 'sum' },
@@ -613,7 +616,7 @@ export const returnsPage: AgPageState =
                     title: { enabled: true, text: 'Return Costs by Year' },
                     style: { theme: { common: { legend: { enabled: true, position: 'right' } } } },
                 },
-                sort: [{ field: { id: 'calendar::year' }, direction: 'asc' }],
+                sort: [{ field: { hierarchyId: 'calendar', bucketId: 'year' }, direction: 'asc' }],
             },
             'return-rate-by-subcategory': {
                 type: 'bar-chart-stacked',
@@ -676,7 +679,7 @@ export const returnsPage: AgPageState =
         filter: {
             page: [
                 {
-                    field: { id: 'calendar::year' },
+                    field: { hierarchyId: 'calendar', bucketId: 'year' },
                     view: { expanded: false },
                     model: { operator: 'greaterThanOrEqual', value: 2024 },
                 },

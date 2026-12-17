@@ -4,12 +4,9 @@ import type {
     AgBaseRegistry,
     AgBaseWidgetDefinition,
     AgDefaultWidgetDefinition,
-    AgPath,
     AgTypeScriptComponent,
     AgWidgetDataFormat,
     AgWidgetFieldReference,
-    AgWidgetFormParams,
-    AgWidgetFormTabGroup,
     AgWidgetParams,
 } from 'ag-studio';
 import { getChartTheme } from 'ag-studio';
@@ -132,22 +129,6 @@ class HeatmapWidget implements AgTypeScriptComponent<AgWidgetParams<HeatmapDef>>
     }
 }
 
-/** The heatmap does not start a cross filter, so its form leaves out the cross filter section. */
-function heatmapForm(params: AgWidgetFormParams<HeatmapDef>): AgWidgetFormTabGroup<AgPath<HeatmapDef>> {
-    const form = params.createDefaults({
-        dataMappingItems: [
-            { key: 'x', label: 'X Axis' },
-            { key: 'y', label: 'Y Axis' },
-            { key: 'color', label: 'Colour' },
-        ],
-    });
-    const crossFilterKey = params.createCrossFilterSection().key;
-    for (const tab of form.items) {
-        tab.items = tab.items.filter((item) => item.type !== 'section' || item.key !== crossFilterKey);
-    }
-    return form;
-}
-
 /** A grid of cells in the theme's first chart colour, at the strengths a heatmap shades by. */
 const HEATMAP_ICON = [
     '<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="var(--ag-chart-palette-fills-1-color, #5090DC)">',
@@ -162,7 +143,13 @@ const HEATMAP_ICON = [
  * The heatmap's widget type. A TypeScript component works in every framework, so each variant
  * passes this to its own `createWidgets`.
  */
-export const heatmapWidget: AgBaseWidgetDefinition<'heatmap-chart', HeatmapDef> = {
+export const heatmapWidget: AgBaseWidgetDefinition<
+    'heatmap-chart',
+    HeatmapDef,
+    HeatmapDef,
+    unknown,
+    ServiceHealthRegistry
+> = {
     id: 'heatmap-chart',
     label: 'Heatmap',
     icon: HEATMAP_ICON,
@@ -171,7 +158,21 @@ export const heatmapWidget: AgBaseWidgetDefinition<'heatmap-chart', HeatmapDef> 
         y: { type: 'field', supportedRoles: ['category', 'temporal'], required: true },
         color: { type: 'field', supportedRoles: ['numeric'], required: true },
     },
-    form: heatmapForm,
+    // The heatmap does not start a cross filter, so its form leaves out the cross filter section.
+    form: (params) => {
+        const form = params.createDefaults({
+            dataMappingItems: [
+                { key: 'x', label: 'X Axis' },
+                { key: 'y', label: 'Y Axis' },
+                { key: 'color', label: 'Colour' },
+            ],
+        });
+        const crossFilterKey = params.createCrossFilterSection().key;
+        for (const tab of form.items) {
+            tab.items = tab.items.filter((item) => item.type !== 'section' || item.key !== crossFilterKey);
+        }
+        return form;
+    },
     comp: HeatmapWidget,
     defaultSize: { width: 600, height: 400 },
     minSize: { width: 300, height: 200 },

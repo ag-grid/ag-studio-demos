@@ -1,4 +1,4 @@
-import type { AgDefaultRegistry, AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
+import type { AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
 import { AgStudio, createWidgets } from 'ag-studio-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -36,7 +36,7 @@ export function WidgetLibraryApp({ studioOverrides, decorateWidgets }: WidgetLib
     const overridesRef = useRef(studioOverrides);
 
     const widgets = useMemo(
-        () => (config: AgWidgetsConfig<AgDefaultRegistry>) => {
+        () => (config: AgWidgetsConfig<PcwRegistry>) => {
             const catalogue = createWidgets<PcwRegistry>(widgetLibraryParams(config, BarGauge));
             return decorateRef.current ? decorateRef.current(catalogue) : catalogue;
         },

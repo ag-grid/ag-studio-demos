@@ -26,7 +26,7 @@ interface QuadrantDatum {
 
 /** Splits at the medians, so each region holds a meaningful share of the points. */
 function median(values: number[]): number {
-    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    const sorted = values.filter((number) => Number.isFinite(number)).sort((a, b) => a - b);
     if (!sorted.length) return 0;
     const mid = sorted.length >> 1;
     return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;

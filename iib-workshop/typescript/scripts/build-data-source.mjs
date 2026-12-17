@@ -137,10 +137,13 @@ const byTypeRecords = byType
             `        },`
     )
     .join('\n');
-const records = ranked.map(toRecord).join('\n');
+const records = ranked.map((r) => toRecord(r)).join('\n');
 // Studio's widget mappings have no top-N control, so a ranked bar over all 75 rows is
 // unreadable. The leaders get their own source rather than a filter the reader cannot see.
-const topRecords = ranked.slice(0, TOP_N).map(toRecord).join('\n');
+const topRecords = ranked
+    .slice(0, TOP_N)
+    .map((r) => toRecord(r))
+    .join('\n');
 
 const file = `import type { AgDataSourcesDefinition } from 'ag-studio';
 

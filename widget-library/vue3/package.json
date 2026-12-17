@@ -1,6 +1,6 @@
 {
   "name": "widget-library-vue3",
-  "version": "3.1.1",
+  "version": "4.0.0",
   "description": "AG Studio Widget Library demo - Vue 3",
   "license": "MIT",
   "private": true,
@@ -11,16 +11,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "ag-studio": "3.1.1",
-    "ag-studio-vue3": "3.1.1",
+    "ag-studio": "4.0.0",
+    "ag-studio-vue3": "4.0.0",
     "seedrandom": "^3.0.5",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@types/node": "24.13.6",
+    "@types/node": "24.19.2",
     "@types/seedrandom": "^3.0.8",
     "@vitejs/plugin-vue": "^5.0.5",
-    "typescript": "~5.8.3",
+    "typescript": "~5.9.3",
     "vite": "~5.4.19",
     "vue-tsc": "^3.3.11"
   }

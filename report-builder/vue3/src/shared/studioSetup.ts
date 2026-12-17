@@ -1,5 +1,5 @@
 import type { AgPanelsState, AgStudioApi, AgStudioProperties, AgStudioThemeParams } from 'ag-studio';
-import { createStudio, enableStudioDevValidations, studioTheme } from 'ag-studio';
+import { createStudio, enableStudioDevValidations, singleColumnLayout, studioTheme } from 'ag-studio';
 import seedrandom from 'seedrandom';
 
 import { getMainDemoDataGenerated, mainDemoCalendar, mainDemoReports } from './data/mainDemoData';
@@ -34,24 +34,16 @@ const INTER = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, s
 const acmeParams: Partial<AgStudioThemeParams> = {
     fontFamily: INTER,
     fontSize: 13,
-    studioPanelHeaderFontFamily: INTER,
     studioPanelHeaderFontSize: 13,
     studioPanelHeaderFontWeight: 500,
-    gridFontFamily: INTER,
     gridFontSize: 13,
-    gridHeaderFontFamily: INTER,
     gridHeaderFontSize: 13,
     gridHeaderFontWeight: 500,
-    gridCellFontFamily: INTER,
     gridCellFontSize: 13,
-    chartFontFamily: INTER,
     studioCanvasFontFamily: INTER,
-    studioWidgetTitleFontFamily: INTER,
     studioWidgetTitleFontSize: 15,
     studioWidgetTitleFontWeight: 600,
-    studioWidgetSubtitleFontFamily: INTER,
     studioWidgetSubtitleFontSize: 12,
-    studioWidgetCaptionFontFamily: INTER,
     studioWidgetCaptionFontSize: 13,
 
     spacing: 9,
@@ -75,7 +67,10 @@ const acmeParams: Partial<AgStudioThemeParams> = {
     chartPaletteStrokes6Color: '#FFC145',
 };
 
-/** White widgets on a faint blue canvas, under navy text. */
+/**
+ * White widgets on a faint blue canvas, under navy text. The canvas deepens slightly towards the
+ * top, and a widget dragged over another frosts what it covers.
+ */
 const acmeLightColors: Partial<AgStudioThemeParams> = {
     accentColor: '#2D6FE0',
     backgroundColor: '#FFFFFF',
@@ -83,6 +78,9 @@ const acmeLightColors: Partial<AgStudioThemeParams> = {
     borderColor: '#DCE6F5',
     studioWrapperBackgroundColor: '#F2F6FD',
     studioCanvasBackgroundColor: '#F2F6FD',
+    studioCanvasBackgroundImage: 'linear-gradient(180deg, #D3E2FB 0%, #F2F6FD00 560px)',
+    studioWidgetBackgroundColor: '#FFFFFFE6',
+    studioWidgetBackdropFilter: 'blur(12px)',
     chartGridLineColor: '#EDF2FA',
     browserColorScheme: 'light',
 };
@@ -98,6 +96,9 @@ const acmeDarkColors: Partial<AgStudioThemeParams> = {
     borderColor: '#23355C',
     studioWrapperBackgroundColor: '#0B1630',
     studioCanvasBackgroundColor: '#0B1630',
+    studioCanvasBackgroundImage: 'linear-gradient(180deg, #1C3870 0%, #0B163000 560px)',
+    studioWidgetBackgroundColor: '#13213FE6',
+    studioWidgetBackdropFilter: 'blur(12px)',
     chartGridLineColor: '#23355C',
     browserColorScheme: 'dark',
 };
@@ -120,8 +121,28 @@ export interface ReportBuilderStudioOptions {
     devValidations?: boolean;
     /** AI configuration handed straight to Studio. Omit to run with no AI panel backing. */
     ai?: AgStudioProperties['ai'];
+    /** Lay the demo out for a phone: view mode only, no side panels and one column of widgets. */
+    phoneLayout?: boolean;
     /** Merged over the demo's own Studio properties, last. For host-side experiments only. */
     studioOverrides?: Partial<AgStudioProperties>;
+}
+
+/** Narrowest canvas the phone layout supports, below Studio's default page minimum of 720px. */
+const PHONE_MIN_WIDTH = 250;
+
+/**
+ * Studio properties for a phone: editing needs more room than a phone has, so it stays in view mode
+ * with its panels gone, and the dashboard reflows into a single column instead of being cut off.
+ */
+function phoneProperties(): Partial<AgStudioProperties> {
+    return {
+        mode: 'view',
+        // Lets the canvas be as short as the card the host gives it.
+        theme: acmeTheme.withParams({ studioMinHeight: 0 }),
+        layout: { widgetBorderEnabled: true, minWidth: PHONE_MIN_WIDTH },
+        responsiveLayoutBreakpoints: [{ minWidth: PHONE_MIN_WIDTH, maxWidth: 719, layout: singleColumnLayout }],
+        panels: { view: { left: [], right: [] } },
+    };
 }
 
 /**
@@ -134,7 +155,7 @@ export interface ReportBuilderStudioOptions {
  * `createReportBuilderStudio` below.
  */
 export function reportBuilderProperties(options: ReportBuilderStudioOptions = {}): AgStudioProperties {
-    const { initialReportId, devValidations, ai, studioOverrides } = options;
+    const { initialReportId, devValidations, ai, phoneLayout, studioOverrides } = options;
 
     // Must precede the first Studio instance; a no-op on every mount after the first.
     if (devValidations) {
@@ -164,6 +185,7 @@ export function reportBuilderProperties(options: ReportBuilderStudioOptions = {}
                 right: ['filters'],
             },
         },
+        ...(phoneLayout ? phoneProperties() : {}),
         ...studioOverrides,
     };
 }

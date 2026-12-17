@@ -276,6 +276,7 @@ export function createIibWorkshopDemo(options: IibWorkshopDemoOptions): IibWorks
             mode: 'view',
             theme: buildStudioTheme(preset, mode),
             loadThemeGoogleFonts: true,
+            security: { imageUrlValidation: true },
             initialState: { ...state, selectedPageId },
             widgets,
             data: dataSources,

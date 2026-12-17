@@ -11,7 +11,7 @@ import type {
     AgStudioProperties,
     AgWidgetsConfig,
 } from 'ag-studio';
-import { createDataEngine, studioTheme } from 'ag-studio';
+import { createDataEngine, singleColumnLayout, studioTheme } from 'ag-studio';
 
 import type { PeerGroup } from './data';
 import { getPeerGroupData } from './data';
@@ -75,16 +75,15 @@ const reportTheme = studioTheme.withParams({
     chartPaletteStrokes6Color: '#6e5a3a',
 });
 
+const phoneReportTheme = reportTheme.withParams({ studioCanvasMinWidth: 0 });
+
 // No canvas minimums or wrapper spacing of Studio's own, so each widget fills exactly the box the
 // host page gives it.
 const embeddedTheme = reportTheme.withParams({
-    studioCanvasMinWidth: 0,
     studioMinWidth: 0,
     studioMinHeight: 0,
     studioWrapperSpacing: 0,
     studioWidgetBackgroundColor: PAPER,
-    chartTextColor: INK,
-    chartAxisLineColor: RULE,
     chartGridLineColor: RULE,
     // The company report popup opens from a viewport and inherits this theme.
     dialogShadow: '0 24px 64px rgba(15, 23, 42, 0.28)',
@@ -98,9 +97,13 @@ export function createPeerGroupDataEngine(group: PeerGroup): AgDataEngine {
     return createDataEngine(getPeerGroupData(group));
 }
 
+const PHONE_BREAKPOINTS = [{ minWidth: 0, maxWidth: 719, layout: singleColumnLayout }];
+
 export interface DemoStudioOptions {
     /** Merged over the demo's own Studio properties. For host-side experiments only. */
     studioOverrides?: Partial<AgStudioProperties>;
+    /** Lay each Studio out for a phone-sized page, a single column below 720px. Off by default. */
+    phoneLayout?: boolean;
 }
 
 /**
@@ -133,7 +136,7 @@ export function viewportProperties(
     dataEngine: AgDataEngine,
     popupParent: HTMLElement,
     onDrillThrough: DrillThroughHandler,
-    { studioOverrides }: DemoStudioOptions = {}
+    { studioOverrides, phoneLayout }: DemoStudioOptions = {}
 ): AgStudioProperties {
     return {
         mode: 'view',
@@ -151,6 +154,7 @@ export function viewportProperties(
         widgets: withoutImageDownload,
         popupParent,
         getContextMenuItems: (params) => getDrillThroughMenuItems(params, onDrillThrough),
+        ...(phoneLayout ? { responsiveLayoutBreakpoints: PHONE_BREAKPOINTS } : {}),
         ...studioOverrides,
         data: dataEngine,
         initialState: VIEWPORT_STATES[key],
@@ -164,7 +168,7 @@ export function viewportProperties(
 export function companyReportProperties(
     dataEngine: AgDataEngine,
     filter: AgConditionDefinition,
-    { studioOverrides }: DemoStudioOptions = {}
+    { studioOverrides, phoneLayout }: DemoStudioOptions = {}
 ): Omit<AgStudioProperties<PeerGroupRegistry>, 'widgets'> {
     return {
         mode: 'view',
@@ -172,7 +176,8 @@ export function companyReportProperties(
             edit: { right: ['filters', 'edit', 'data'] },
             view: { right: [] },
         },
-        theme: reportTheme,
+        theme: phoneLayout ? phoneReportTheme : reportTheme,
+        ...(phoneLayout ? { responsiveLayoutBreakpoints: PHONE_BREAKPOINTS } : {}),
         ...studioOverrides,
         data: dataEngine,
         initialState: companyReportState,
@@ -207,8 +212,9 @@ export function companyReportPopupOptions(container: HTMLElement) {
 /**
  * Print the open company report across the full A4 page. Studio sizes widgets in pixels from the width
  * on screen, and printing does not size them again, so a popup narrower than the page would print them
- * squeezed into its left part. So the page is pinned to its printed width, Studio is given two frames to
- * lay its widgets out again, and the pin comes off once printing ends.
+ * squeezed into its left part. So the page is pinned to its printed width, Studio is given time to lay its
+ * widgets out again, and the pin comes off once printing ends. Studio sees the new width when the first
+ * frame is drawn and lays its widgets out in the frame after, so printing waits for a third.
  */
 export function printCompanyReport(): void {
     const page = document.querySelector<HTMLElement>('.agd-ea-report-page');
@@ -218,7 +224,7 @@ export function printCompanyReport(): void {
     }
     page.style.width = `${PAGE_PRINT_WIDTH}px`;
     window.addEventListener('afterprint', () => page.style.removeProperty('width'), { once: true });
-    requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => window.print())));
 }
 
 /** Point an open company report at another company, without remounting it. */

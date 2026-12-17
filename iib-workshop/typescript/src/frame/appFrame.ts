@@ -181,7 +181,7 @@ export function createAppFrame(root: HTMLElement, options: AppFrameOptions): App
         renderedKey = key;
         // Rebuilding removes the focused row (a rename commits from it), which would drop focus to the page.
         const focusedId = reportFrom(document.activeElement);
-        reportList.replaceChildren(...list.map(createReportButton));
+        reportList.replaceChildren(...list.map((item) => createReportButton(item)));
         setActiveReport(activeId);
         reportButtons()
             .find((button) => button.dataset.reportId === focusedId)

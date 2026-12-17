@@ -1,6 +1,6 @@
 import type { OnDestroy } from '@angular/core';
 import { Component } from '@angular/core';
-import type { AgDefaultRegistry, AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
+import type { AgStudioApi, AgStudioProperties, AgWidgetsConfig } from 'ag-studio';
 import { AgStudio, createWidgets } from 'ag-studio-angular';
 
 import { BarGaugeComponent } from './bar-gauge.component';
@@ -33,7 +33,7 @@ export class AppComponent implements OnDestroy {
 
     protected readonly studioProperties: AgStudioProperties<PcwRegistry> = {
         ...widgetLibraryProperties({
-            widgets: (config: AgWidgetsConfig<AgDefaultRegistry>) =>
+            widgets: (config: AgWidgetsConfig<PcwRegistry>) =>
                 createWidgets<PcwRegistry>(widgetLibraryParams(config, BarGaugeComponent)),
         }),
         onApiReady: ({ api }) => {

@@ -4,12 +4,16 @@ import type {
     AgWidgetFieldReference,
     AgWidgetFormGroup,
     AgWidgetFormItemControl,
-    AgWidgetFormParams,
     AgWidgetFormSection,
     AgWidgetParams,
 } from 'ag-studio';
 
-type FormTabItem<TId> = AgWidgetFormItemControl<TId> | AgWidgetFormGroup<TId> | AgWidgetFormSection<TId>;
+import type { PcwRegistry } from './library';
+
+type FormTabItem<TId extends string> =
+    | AgWidgetFormItemControl<TId, PcwRegistry>
+    | AgWidgetFormGroup<TId, PcwRegistry>
+    | AgWidgetFormSection<TId, PcwRegistry>;
 
 /**
  * The Bar Gauge custom widget, minus its component: a Grafana-style LED bar per category, lit in
@@ -56,7 +60,7 @@ export interface BarGaugeView {
  * A form tab's items less the Cross-Filtering section: the widget ignores cross filters, so the
  * section's setting would do nothing.
  */
-export function withoutCrossFilterSection<TId>(items: FormTabItem<TId>[]): FormTabItem<TId>[] {
+export function withoutCrossFilterSection<TId extends string>(items: FormTabItem<TId>[]): FormTabItem<TId>[] {
     return items.filter((item) => !(item.type === 'section' && item.key === 'crossFilter'));
 }
 
@@ -122,7 +126,10 @@ export async function loadBarGauge(
     };
 }
 
-export const BAR_GAUGE_WIDGET: Omit<AgBaseWidgetDefinition<'pcw-bar-gauge', BarGaugeDef>, 'comp'> = {
+export const BAR_GAUGE_WIDGET: Omit<
+    AgBaseWidgetDefinition<'pcw-bar-gauge', BarGaugeDef, BarGaugeDef, unknown, PcwRegistry>,
+    'comp'
+> = {
     id: 'pcw-bar-gauge',
     icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M2 5H8V11H2V5ZM10 5H16V11H10V5ZM18 5H24V11H18V5ZM26 5H30V11H26V5Z" fill="#73BF69"/>
@@ -145,7 +152,7 @@ export const BAR_GAUGE_WIDGET: Omit<AgBaseWidgetDefinition<'pcw-bar-gauge', BarG
             required: true,
         },
     },
-    form: (params: AgWidgetFormParams<BarGaugeDef>) => {
+    form: (params) => {
         const defaultForm = params.createDefaults({
             dataMappingItems: [
                 { key: 'category', label: 'Category' },
@@ -176,13 +183,11 @@ export const BAR_GAUGE_WIDGET: Omit<AgBaseWidgetDefinition<'pcw-bar-gauge', BarG
                             type: 'number',
                             id: 'format.style.amberFrom',
                             label: 'Amber From',
-                            defaultValue: DEFAULT_AMBER_FROM,
                         },
                         {
                             type: 'number',
                             id: 'format.style.greenFrom',
                             label: 'Green From',
-                            defaultValue: DEFAULT_GREEN_FROM,
                         },
                     ],
                 },
@@ -190,6 +195,19 @@ export const BAR_GAUGE_WIDGET: Omit<AgBaseWidgetDefinition<'pcw-bar-gauge', BarG
         });
         return defaultForm;
     },
+    formatShape: ({ shape }) =>
+        shape.object({
+            title: shape.title(),
+            subtitle: shape.subtitle(),
+            caption: shape.caption(),
+            style: shape
+                .object({
+                    max: shape.number().optional(),
+                    amberFrom: shape.number().default(DEFAULT_AMBER_FROM),
+                    greenFrom: shape.number().default(DEFAULT_GREEN_FROM),
+                })
+                .optional(),
+        }),
     defaultSize: { width: 400, height: 300 },
     minSize: { width: 200, height: 120 },
     ai: {

@@ -119,7 +119,7 @@ export const marketCapState: AgReportState = singleWidgetState('marketCap', {
 export const sharePriceState: AgReportState = singleWidgetState('sharePrice', {
     type: 'line-chart',
     dataMapping: {
-        categoryKey: [{ id: 'calendar::month' }],
+        categoryKey: [{ hierarchyId: 'calendar', bucketId: 'month' }],
         valueKey: [{ id: 'price_history.close', aggregation: 'avg' }],
         legendKey: [{ id: 'companies.ticker' }],
     },
@@ -152,7 +152,8 @@ export const sharePriceState: AgReportState = singleWidgetState('sharePrice', {
     sort: [
         {
             field: {
-                id: 'calendar::month',
+                hierarchyId: 'calendar',
+                bucketId: 'month',
             },
             direction: 'asc',
         },
@@ -225,7 +226,6 @@ export const companyReportState: AgReportState<PeerGroupRegistry> = withoutCross
                             },
                             textAlign: 'left',
                             verticalAlign: 'top',
-                            padding: true,
                         },
                     },
                 },
@@ -690,7 +690,8 @@ export const companyReportState: AgReportState<PeerGroupRegistry> = withoutCross
                     dataMapping: {
                         categoryKey: [
                             {
-                                id: 'price_history.date::month',
+                                id: 'price_history.date',
+                                bucketId: 'month',
                             },
                         ],
                         valueKey: [
@@ -718,7 +719,8 @@ export const companyReportState: AgReportState<PeerGroupRegistry> = withoutCross
                     sort: [
                         {
                             field: {
-                                id: 'price_history.date::month',
+                                id: 'price_history.date',
+                                bucketId: 'month',
                             },
                             direction: 'asc',
                         },

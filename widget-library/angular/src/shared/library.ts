@@ -8,7 +8,6 @@ import type {
     AgColumnChartStacked,
     AgCreateWidgetsParams,
     AgDateFilterWidget,
-    AgDefaultRegistry,
     AgDefaultWidgetDefinition,
     AgDefaultWidgetType,
     AgGridWidget,
@@ -67,7 +66,7 @@ type PcwWidgetId =
     | 'pcw-slicer-feature'
     | 'pcw-slicer-date';
 
-type BarGaugeWidgetDefinition = AgBaseWidgetDefinition<'pcw-bar-gauge', BarGaugeDef>;
+type BarGaugeWidgetDefinition = AgBaseWidgetDefinition<'pcw-bar-gauge', BarGaugeDef, BarGaugeDef, unknown, PcwRegistry>;
 
 export interface PcwRegistry extends AgBaseRegistry {
     widgets: readonly (AgDefaultWidgetDefinition | AgBaseWidgetDefinition<PcwWidgetId> | BarGaugeWidgetDefinition)[];
@@ -119,11 +118,13 @@ const CATEGORY_FILTERS = 'Filters & Text';
  * Gauge's component, are the only things that differ between this demo's framework variants.
  */
 export const widgetLibraryParams = (
-    config: AgWidgetsConfig<AgDefaultRegistry>,
+    config: AgWidgetsConfig<PcwRegistry>,
     barGaugeComp: BarGaugeComp
 ): AgCreateWidgetsParams<PcwRegistry> => {
     // Trim the form to the widget-picker only — no data-mapping / expression editing.
-    const compositionOnlyForm: AgBaseWidgetDefinition<PcwWidgetId>['form'] = (params) => ({
+    const compositionOnlyForm: AgBaseWidgetDefinition<PcwWidgetId, any, any, unknown, PcwRegistry>['form'] = (
+        params
+    ) => ({
         type: 'tab-group',
         key: 'config',
         items: [
@@ -141,8 +142,9 @@ export const widgetLibraryParams = (
         baseId: AgDefaultWidgetType,
         label: string,
         defaultState: Partial<AgWidgetData<unknown, AgWidgetDataFormat<unknown>>>
-    ): AgBaseWidgetDefinition<PcwWidgetId> => {
-        const baseDef = config.widgets.find((w) => w.id === baseId);
+    ): AgBaseWidgetDefinition<PcwWidgetId, any, any, unknown, PcwRegistry> => {
+        const baseDef = config.widgets.find((w) => w.id === baseId) as
+            AgBaseWidgetDefinition<AgDefaultWidgetType, any, any, unknown, PcwRegistry> | undefined;
         if (!baseDef) {
             throw new Error(`AG Studio: unknown base widget '${baseId}' for '${id}'.`);
         }

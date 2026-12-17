@@ -154,7 +154,7 @@ export interface Palette {
 function resolvePalette(preset: StudioPreset, mode: ThemeMode): Palette {
     const contributed = presetContribution(preset, mode);
     const fills = Object.keys(contributed)
-        .filter(isPaletteKey)
+        .filter((key) => isPaletteKey(key))
         .sort((a, b) => Number(a.replace(/\D/g, '')) - Number(b.replace(/\D/g, '')))
         .map((key) => contributed[key] as string);
 

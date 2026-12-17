@@ -223,7 +223,7 @@ export const healthSchema: AgSchemaState = {
     ),
     expressions: Object.entries(CALCULATIONS).map(([id, { isMeasure, format }]) => ({
         id,
-        tableId: L,
+        groupId: L,
         isMeasure,
         format,
     })),

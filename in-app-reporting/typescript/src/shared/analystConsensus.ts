@@ -1,6 +1,6 @@
-import type { AgBaseWidgetDefinition, AgWidgetFormParams, AgWidgetParams } from 'ag-studio';
+import type { AgBaseWidgetDefinition, AgWidgetParams } from 'ag-studio';
 
-import type { AnalystConsensusDef } from './interfaces';
+import type { AnalystConsensusDef, PeerGroupRegistry } from './interfaces';
 
 /**
  * The Analyst Consensus custom widget, minus its component. Each framework variant renders it with
@@ -80,7 +80,10 @@ export async function loadAnalystConsensus(
     return { rating, ratingLabel: RATINGS[rating], countLabel };
 }
 
-export const ANALYST_CONSENSUS_WIDGET: Omit<AgBaseWidgetDefinition<'analystConsensus', AnalystConsensusDef>, 'comp'> = {
+export const ANALYST_CONSENSUS_WIDGET: Omit<
+    AgBaseWidgetDefinition<'analystConsensus', AnalystConsensusDef, AnalystConsensusDef, unknown, PeerGroupRegistry>,
+    'comp'
+> = {
     id: 'analystConsensus',
     icon: {
         url: 'https://www.ag-grid.com/studio/images/brandmark.svg',
@@ -105,7 +108,7 @@ export const ANALYST_CONSENSUS_WIDGET: Omit<AgBaseWidgetDefinition<'analystConse
             requires: { cardinality: 'one' },
         },
     },
-    form: (params: AgWidgetFormParams<AnalystConsensusDef>) => {
+    form: (params) => {
         const defaultForm = params.createDefaults({
             dataMappingItems: [
                 { key: 'targetPrice', label: 'Target Price' },
@@ -117,10 +120,17 @@ export const ANALYST_CONSENSUS_WIDGET: Omit<AgBaseWidgetDefinition<'analystConse
             type: 'number',
             id: 'format.style.equalWeightBand',
             label: 'Equal Weight Band (%)',
-            defaultValue: DEFAULT_EQUAL_WEIGHT_BAND,
         });
         return defaultForm;
     },
+    formatShape: ({ shape }) =>
+        shape.object({
+            title: shape.title(),
+            subtitle: shape.subtitle(),
+            caption: shape.caption(),
+            crossFilter: shape.crossFilter(),
+            style: shape.object({ equalWeightBand: shape.number().default(DEFAULT_EQUAL_WEIGHT_BAND) }).optional(),
+        }),
     defaultSize: { width: 300, height: 100 },
     minSize: { width: 150, height: 60 },
     ai: {

@@ -548,7 +548,6 @@ export const expressions: AgExpressionFieldDefinition[] = [
         id: 'return_refunds',
         isMeasure: false,
         name: 'Refunds',
-        hide: true,
         format: 'currencyFormat',
         formatOptions: { format: '£#,##0.0,K' },
         expression: {
@@ -562,7 +561,6 @@ export const expressions: AgExpressionFieldDefinition[] = [
         id: 'return_shipping',
         isMeasure: false,
         name: 'Shipping',
-        hide: true,
         format: 'currencyFormat',
         formatOptions: { format: '£#,##0.0,K' },
         expression: {
@@ -576,7 +574,6 @@ export const expressions: AgExpressionFieldDefinition[] = [
         id: 'return_write_offs',
         isMeasure: false,
         name: 'Write-offs',
-        hide: true,
         format: 'currencyFormat',
         formatOptions: { format: '£#,##0.0,K' },
         expression: {
@@ -614,7 +611,7 @@ export const expressions: AgExpressionFieldDefinition[] = [
     },
 
     // order_month = DATETRUNC(month, order_datetime)
-    // Date-typed, so a chart grouping on it gets a time axis - a `::month` bucket is a
+    // Date-typed, so a chart grouping on it gets a time axis - a `month` date bucket is a
     // packed integer and only ever yields a discrete category axis.
     {
         id: 'order_month',
@@ -1284,7 +1281,7 @@ export const mainDemoCalendar: AgCalendar = {
     id: 'calendar',
     label: 'Calendar',
     range: {
-        from: { literal: '2021-01-01' },
+        from: { type: 'date', value: '2021-01-01' },
         to: { operator: 'currentDate', inputs: [] },
     },
     fragments: [
@@ -1356,19 +1353,19 @@ export const relationships: AgRelationDefinition[] = [
     {
         id: 'orders-calendar',
         source: { tableId: 'orders', fieldId: 'order_datetime' },
-        target: { calendarId: 'calendar' },
+        target: { hierarchyId: 'calendar' },
         truncate: 'day',
     },
     {
         id: 'shipments-calendar-ship',
         source: { tableId: 'shipments', fieldId: 'ship_datetime' },
-        target: { calendarId: 'calendar' },
+        target: { hierarchyId: 'calendar' },
         truncate: 'day',
     },
     {
         id: 'return_costs-calendar',
         source: { tableId: 'return_costs', fieldId: 'period' },
-        target: { calendarId: 'calendar' },
+        target: { hierarchyId: 'calendar' },
     },
 ];
 

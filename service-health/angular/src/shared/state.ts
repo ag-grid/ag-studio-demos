@@ -8,7 +8,7 @@ import type { ServiceHealthRegistry } from './heatmapWidget';
  * over time, traffic by region and slow requests, each service's current status, and the event log
  * underneath.
  *
- * Every chart over time groups by the second, through the `second` bucket in `data.ts`.
+ * Every chart over time groups by the built-in `second` bucket, which `data.ts` labels as `HH:mm:ss`.
  *
  * Charts group by the lookup tables' `name` fields rather than the live tables' own columns, so
  * clicking a region or a service cross-filters the event log as well as the traffic.
@@ -61,11 +61,11 @@ const homePage: AgPageState<ServiceHealthRegistry> = {
         'chart-requests': {
             type: 'area-chart-stacked',
             dataMapping: {
-                categoryKey: [{ id: 'traffic.second::second' }],
+                categoryKey: [{ id: 'traffic.second', bucketId: 'second' }],
                 valueKey: [{ id: 'traffic.requests', aggregation: 'sum' }],
                 legendKey: [{ id: 'services.name' }],
             },
-            sort: [{ field: { id: 'traffic.second::second' }, direction: 'asc' }],
+            sort: [{ field: { id: 'traffic.second', bucketId: 'second' }, direction: 'asc' }],
             format: {
                 title: { enabled: true, text: 'Requests per Second by Service, Last 5 Minutes' },
                 style: {
@@ -81,11 +81,11 @@ const homePage: AgPageState<ServiceHealthRegistry> = {
         'chart-errors': {
             type: 'combo-chart-grouped-column-line',
             dataMapping: {
-                categoryKey: [{ id: 'traffic.second::second' }],
+                categoryKey: [{ id: 'traffic.second', bucketId: 'second' }],
                 valueKey: [{ id: 'errorsPerMinute' }],
                 secondaryValueKey: [{ id: 'errorRatePercent' }],
             },
-            sort: [{ field: { id: 'traffic.second::second' }, direction: 'asc' }],
+            sort: [{ field: { id: 'traffic.second', bucketId: 'second' }, direction: 'asc' }],
             format: {
                 title: { enabled: true, text: 'Errors and Error Rate, Last 5 Minutes' },
                 style: {
@@ -101,7 +101,7 @@ const homePage: AgPageState<ServiceHealthRegistry> = {
         'chart-error-heatmap': {
             type: 'heatmap-chart',
             dataMapping: {
-                x: [{ id: 'traffic.second::second' }],
+                x: [{ id: 'traffic.second', bucketId: 'second' }],
                 y: [{ id: 'services.name' }],
                 color: [{ id: 'errorRatePercent' }],
             },
