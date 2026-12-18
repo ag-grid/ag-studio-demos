@@ -1,6 +1,6 @@
 {
   "name": "service-health-typescript",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "AG Studio Real-time Dashboard demo - TypeScript",
   "license": "MIT",
   "private": true,
