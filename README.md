@@ -23,6 +23,7 @@ persona.
 - [`report-builder/typescript`](./report-builder/typescript)
 - [`report-builder/react`](./report-builder/react)
 - [`report-builder/vue3`](./report-builder/vue3)
+- [`report-builder/angular`](./report-builder/angular)
 
 ### Widget Library
 
@@ -43,6 +44,8 @@ company to drill through to a full Studio report on it, opened in a popup.
 
 - [`in-app-reporting/typescript`](./in-app-reporting/typescript)
 - [`in-app-reporting/react`](./in-app-reporting/react)
+- [`in-app-reporting/vue3`](./in-app-reporting/vue3)
+- [`in-app-reporting/angular`](./in-app-reporting/angular)
 
 ### Real-time Dashboard
 
@@ -87,7 +90,7 @@ Each project needs an AG Studio licence key to run without a watermark. See
 ## This is the dev branch
 
 These starters track AG Studio `latest`, which means the newest nightly on AG Grid's
-registry - `4.0.1-beta.20261222.200` at the time this was published, and whatever is newest when you
+registry - `4.0.1-beta.20261225.200` at the time this was published, and whatever is newest when you
 install. They use APIs the released version does not have, so they do **not** build against
 it. The default branch carries starters that do.
 
