@@ -1,7 +1,7 @@
 {
-  "name": "in-app-reporting-vue3",
+  "name": "widget-library-vue3",
   "version": "4.0.1",
-  "description": "AG Studio In-App Reporting demo - Vue 3",
+  "description": "AG Studio Widget Library demo - Vue 3",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -13,10 +13,12 @@
   "dependencies": {
     "ag-studio": "latest",
     "ag-studio-vue3": "latest",
+    "seedrandom": "^3.0.5",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "@types/seedrandom": "^3.0.8",
     "@vitejs/plugin-vue": "^5.0.5",
     "typescript": "~5.9.3",
     "vite": "~5.4.19",

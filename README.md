@@ -33,6 +33,7 @@ expression.
 
 - [`widget-library/typescript`](./widget-library/typescript)
 - [`widget-library/react`](./widget-library/react)
+- [`widget-library/vue3`](./widget-library/vue3)
 - [`widget-library/angular`](./widget-library/angular)
 
 ### In-App Reporting
@@ -43,7 +44,6 @@ company to drill through to a full Studio report on it, opened in a popup.
 
 - [`in-app-reporting/typescript`](./in-app-reporting/typescript)
 - [`in-app-reporting/react`](./in-app-reporting/react)
-- [`in-app-reporting/vue3`](./in-app-reporting/vue3)
 - [`in-app-reporting/angular`](./in-app-reporting/angular)
 
 ### Real-time Dashboard
