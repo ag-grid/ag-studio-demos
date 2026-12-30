@@ -44,6 +44,7 @@ company to drill through to a full Studio report on it, opened in a popup.
 
 - [`in-app-reporting/typescript`](./in-app-reporting/typescript)
 - [`in-app-reporting/react`](./in-app-reporting/react)
+- [`in-app-reporting/vue3`](./in-app-reporting/vue3)
 - [`in-app-reporting/angular`](./in-app-reporting/angular)
 
 ### Real-time Dashboard
